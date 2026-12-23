@@ -14,7 +14,7 @@ Il corpo umano, uomo e donna, da ruotare, ingrandire e cliccare nel browser. Gra
 ## Che cosa contiene
 
 - Ossa, muscoli, legamenti, organi, vasi, nervi, linfatico ed encefalo, ognuno con la sua scheda
-- Due livelli di lettura: semplice e universitario
+- Due livelli di lettura: semplice e approfondito
 - Vista 3D e tavola 2D, dissezione a strati, tagli e ricerca
 - Animazioni su cuore, respiro, digestione, reni, udito, vista e altri processi
 - Laboratori: cervello, TAC, radiografia, lesioni nervose, ago virtuale

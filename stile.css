@@ -110,3 +110,5 @@ header{grid-row:1}#ia{grid-row:2}main{grid-row:3}nav{grid-row:4}
 @media(max-width:560px){#ia{padding:6px 12px}#ia p{font-size:15px}}
 .ai{font-weight:400}.ai p{margin:6px 0}
 @media(min-width:1081px){#palco.tac .tv{padding-left:118px;padding-right:130px;flex-wrap:nowrap}#palco.tac .lembo{top:6px;min-height:44px;color:#f6ecea;background:#1d222c;border-color:#454c5a}#palco.tac .lembo:hover{background:#2c3340}}
+@media(max-width:560px){header .seg:last-child{flex:2.1}header .seg:last-child button{flex:1 1 auto;padding:0 3px}}@media(max-width:380px){header{gap:6px 5px}header .seg{padding:2px}header .seg button{font-size:13.5px;padding:0 2px}}
+@media(max-width:350px){.barrabassa{gap:4px}.barrabassa button,#attr{padding:0 8px}header .seg:last-child{flex:1 0 100%}}
