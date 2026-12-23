@@ -1,0 +1,50 @@
+# Atlante di anatomia umana 3D
+
+Il corpo umano, uomo e donna, da ruotare, ingrandire e cliccare nel browser. Gratuito, in italiano, senza registrazione.
+
+**[Apri l'atlante](https://lore2601.github.io/anatomia-umana-3d/)**
+
+![Corpo umano in 3D, metà scheletro e metà muscoli, con i nomi delle strutture](anteprima.jpg)
+
+> [!WARNING]
+> **I testi sono stati scritti con l'intelligenza artificiale.** L'IA può sbagliare, confondere strutture simili o inventare dettagli che sembrano veri. I testi non sono stati rivisti da un medico o da un docente di anatomia: non affidarti al 100% a quello che leggi e verifica sempre su un manuale. L'atlante serve a studiare, non per diagnosi, cure o decisioni sulla salute.
+
+## Che cosa contiene
+
+- Ossa, muscoli, legamenti, organi, vasi, nervi, linfatico ed encefalo, ognuno con la sua scheda
+- Due livelli di lettura: semplice e universitario
+- Vista 3D e tavola 2D, dissezione a strati, tagli e ricerca
+- Animazioni su cuore, respiro, digestione, reni, udito, vista e altri processi
+- Laboratori: cervello, TAC, radiografia, lesioni nervose, ago virtuale
+- Quiz
+
+## Avvio in locale
+
+Non c'è niente da installare o compilare. Serve solo un server di file statici:
+
+```sh
+python3 -m http.server 8000
+```
+
+Poi apri `http://localhost:8000`.
+
+## Licenze
+
+| Parte | Licenza |
+| --- | --- |
+| Codice (`index.html`, `stile.css`, `js/`) | [MIT](LICENSE) |
+| Dati 3D e testi (`dati/`, testi in `js/`) | [CC BY-SA 4.0](LICENSE-DATI) |
+| three.js 0.170.0 (`lib/three/`) | [MIT](lib/three/LICENSE.txt) |
+| Alegreya e Alegreya Sans (`lib/caratteri/`) | [SIL OFL 1.1](lib/caratteri/OFL-alegreya.txt) |
+
+### Modelli 3D di partenza
+
+- BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International ([licenza](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html)). Prima edizione: BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan.
+- [Z-Anatomy](https://www.z-anatomy.com/) - The libre 3D atlas of anatomy - CC-BY-SA 4.0, nell'esportazione di [nqwrc/3d-anatomy](https://github.com/nqwrc/3d-anatomy). Comprende:
+  - Cranial Nerves and Foramina - by University of Dundee, CAHID - CC-BY 4.0
+  - [Brain for Blender](https://brainder.org/research/brain-for-blender/) di Anderson Winkler, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.it)
+- [3D Reference Organ Set for United, Female, v1.5](https://doi.org/10.48539/HBM352.BTSQ.586) di Kristen Browne e Heidi Schlehlein, [Human Reference Atlas](https://humanatlas.io/3d-reference-library), HuBMAP, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.it), dalla conversione di [slorksmo/Human-Atlas](https://github.com/slorksmo/Human-Atlas) (MIT).
+
+Modifiche: gli archivi sono stati riuniti in un solo corpo, allineati, semplificati e colorati; sono state aggiunte le linee di flusso. Ossicini, membrana del timpano, tuba uditiva, coclea, canali semicircolari, nervi cocleare e vestibolare e pelvi renale sono stati modellati da zero su misure anatomiche medie; il setto pellucido è costruito sullo spazio tra corpo calloso e fornice del modello. Sono ricostruzioni plausibili, non scansioni.
+
+I componenti con licenza non commerciale presenti in alcune raccolte di partenza non sono inclusi.

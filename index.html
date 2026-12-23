@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><link rel="icon" href="icona.svg" type="image/svg+xml"><title>Anatomia umana 3D: atlante interattivo gratuito in italiano</title>
+<meta name="description" content="Atlante di anatomia umana in 3D, gratuito e in italiano. Ossa, muscoli, organi, vasi, nervi e cervello da ruotare, ingrandire e cliccare, con schede, animazioni, TAC, radiografia e quiz.">
+<link rel="canonical" href="https://lore2601.github.io/anatomia-umana-3d/">
+<meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:title" content="Anatomia umana 3D: atlante interattivo gratuito in italiano"><meta property="og:description" content="Atlante di anatomia umana in 3D, gratuito e in italiano. Ossa, muscoli, organi, vasi, nervi e cervello da ruotare, ingrandire e cliccare, con schede, animazioni, TAC, radiografia e quiz."><meta property="og:url" content="https://lore2601.github.io/anatomia-umana-3d/"><meta property="og:image" content="https://lore2601.github.io/anatomia-umana-3d/anteprima.jpg"><meta property="og:image:alt" content="Corpo umano in 3D, metà scheletro e metà muscoli, con i nomi delle strutture"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["WebApplication","LearningResource"],"name":"Atlante di anatomia umana 3D","url":"https://lore2601.github.io/anatomia-umana-3d/","description":"Atlante di anatomia umana in 3D, gratuito e in italiano. Ossa, muscoli, organi, vasi, nervi e cervello da ruotare, ingrandire e cliccare, con schede, animazioni, TAC, radiografia e quiz.","inLanguage":"it","isAccessibleForFree":true,"applicationCategory":"EducationalApplication","operatingSystem":"Web","license":"https://creativecommons.org/licenses/by-sa/4.0/","about":{"@type":"Thing","name":"Anatomia umana"},"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="lib/caratteri/caratteri.css">
+<link rel="stylesheet" href="stile.css">
+<script type="importmap">{"imports":{"three":"./lib/three/three.module.min.js","three/addons/controls/OrbitControls.js":"./lib/three/OrbitControls.js"}}</script>
+</head><body>
+<noscript><p>Atlante di anatomia umana in 3D, gratuito e in italiano. Ossa, muscoli, organi, vasi, nervi e cervello da ruotare, ingrandire e cliccare, con schede, animazioni, TAC, radiografia e quiz. Per usarlo serve JavaScript attivo.</p></noscript>
+<header>
+ <h1>Atlante di anatomia umana</h1>
+ <div class="seg" role="group" aria-label="Modo di vista"><button id="m3" aria-pressed="true">3D</button><button id="m2" aria-pressed="false" aria-label="Tavola 2D"><span class="tav">Tavola </span>2D</button></div>
+ <div class="seg" role="group" aria-label="Corpo"><button id="su" aria-pressed="true">Uomo</button><button id="sd" aria-pressed="false">Donna</button></div>
+ <div class="cerca"><input id="q" type="search" placeholder="Cerca: femore, vago, nervus…" aria-label="Cerca una struttura" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="ris"><ul id="ris" role="listbox" hidden></ul></div>
+ <div class="seg" role="group" aria-label="Livello dei testi"><button id="ls" aria-pressed="true" title="Testi brevi, per tutti">Semplice</button><button id="lu" aria-pressed="false" title="Latino, inserzioni, innervazione, clinica">Università</button></div>
+</header>
+<div id="ia" role="region" aria-label="Avviso sui testi" hidden><p><b>Testi scritti con l’intelligenza artificiale.</b> L’IA può sbagliare o inventare: non affidarti al 100% a quello che leggi qui e verifica su un manuale o con un medico.</p><div><button class="link" data-fonti>Leggi l’avviso completo</button><button id="iak">Ho capito</button></div></div>
+<main><p id="avv" class="sr" aria-live="polite"></p>
+ <aside id="strati" aria-label="Strati del corpo"><div class="testa"><h2>Strati</h2><button class="chiudi" data-chiudi aria-label="Chiudi">×</button></div>
+  <label class="diss" for="ds">Dissezione <b id="dsv"></b><input id="ds" type="range" min="0" max="8" step="1" value="3"></label>
+  <div class="pre" id="pre"></div><div id="liste"></div></aside>
+ <section id="palco" aria-label="Modello del corpo">
+  <canvas id="cv" tabindex="0" aria-label="Modello interattivo del corpo umano. Frecce per ruotare, più e meno per lo zoom. Le strutture sono anche nell’elenco Strati e nella ricerca."></canvas>
+  <svg id="fili" aria-hidden="true"></svg><div id="eti"></div><div id="tip" hidden></div>
+  <div id="carica"><p>Preparo il corpo umano</p><div class="barra"><i id="cb"></i></div><p id="ct">0%</p></div>
+ <div class="basso"><div class="viste" role="group" aria-label="Punto di vista"><button data-v="ant">Fronte</button><button data-v="post">Retro</button><button data-v="sx">Lato sinistro</button><button data-v="dx">Lato destro</button></div><div class="ghiera" role="group" aria-label="Ruota il modello"><button id="rs" aria-label="Ruota a sinistra (tieni premuto)"><svg viewBox="0 0 20 20"><path d="M12 4 6 10l6 6"/></svg></button><input id="rot" type="range" min="-180" max="180" step="1" value="0" aria-label="Rotazione in gradi"><button id="rd" aria-label="Ruota a destra (tieni premuto)"><svg viewBox="0 0 20 20"><path d="m8 4 6 6-6 6"/></svg></button><button id="ra" aria-pressed="false" aria-label="Rotazione automatica" title="Rotazione automatica"><svg viewBox="0 0 20 20"><path d="M16 10a6 6 0 1 1-2-4.5M16 3v4h-4"/></svg></button></div></div>
+  <div class="zoom" role="group" aria-label="Zoom"><button id="zp" aria-label="Ingrandisci">+</button><button id="zm" aria-label="Riduci">−</button><button id="zr" aria-label="Corpo intero" title="Corpo intero"><svg viewBox="0 0 20 20"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4"/></svg></button></div>
+  <button class="lembo" id="ps" aria-expanded="true" aria-controls="strati"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4 6 10l6 6"/></svg><span>Strati</span></button><button class="lembo" id="pd" aria-expanded="true" aria-controls="scheda"><span>Scheda</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4 6 10l6 6"/></svg></button>
+  <button id="attr" aria-expanded="false" aria-controls="strum">Strumenti</button>
+  <div id="strum" hidden>
+   <label class="chk"><input type="checkbox" id="oe" checked> Etichette sul modello</label>
+   <label class="chk"><input type="checkbox" id="oz" checked> Zoom quando clicco</label>
+   <label class="chk"><input type="checkbox" id="oh" checked> Muscoli solo a metà corpo</label>
+   <label for="tg">Taglia il corpo</label><select id="tg"><option value="">Nessun taglio</option><option value="f">Frontale (davanti e dietro)</option><option value="s">Sagittale (destra e sinistra)</option><option value="t">Trasversale (sopra e sotto)</option></select><input id="tp" type="range" min="0" max="100" value="50" aria-label="Posizione del taglio" disabled>
+   <label for="es">Separa i pezzi</label><input id="es" type="range" min="0" max="100" value="0"></div>
+  <div class="barrabassa"><button data-apri="strati">Strati</button><button data-apri="scheda">Scheda</button><button id="bq2">Quiz</button></div>
+ </section>
+ <aside id="scheda" aria-label="Scheda"><button class="chiudi" data-chiudi aria-label="Chiudi">×</button><div id="corpo"></div><p class="ia">Testo scritto con l’IA: può contenere errori. <button class="link" data-fonti>Avviso e fonti</button></p></aside>
+</main>
+<nav aria-label="Come funziona il corpo"><h2>Laboratorio</h2><div class="striscia" id="proc" tabindex="-1"></div><button id="bq">Quiz</button></nav>
+<dialog id="fonti"><div class="testa"><h2>Fonti, licenze e limiti</h2><button class="chiudi" onclick="this.closest('dialog').close()" aria-label="Chiudi">×</button></div><div id="ftxt"></div></dialog>
+<script type="module" src="js/app.js"></script>
+</body></html>
