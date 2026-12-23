@@ -7,7 +7,9 @@ Il corpo umano, uomo e donna, da ruotare, ingrandire e cliccare nel browser. Gra
 ![Corpo umano in 3D, metà scheletro e metà muscoli, con i nomi delle strutture](anteprima.jpg)
 
 > [!WARNING]
-> **I testi sono stati scritti con l'intelligenza artificiale.** L'IA può sbagliare, confondere strutture simili o inventare dettagli che sembrano veri. I testi non sono stati rivisti da un medico o da un docente di anatomia: non affidarti al 100% a quello che leggi e verifica sempre su un manuale. L'atlante serve a studiare, non per diagnosi, cure o decisioni sulla salute.
+> **Questo è un esperimento sviluppato con Claude**, l'intelligenza artificiale di Anthropic: codice e testi sono stati scritti con l'IA. È un progetto personale, non un prodotto di Anthropic.
+>
+> L'IA può sbagliare, confondere strutture simili o inventare dettagli che sembrano veri. I testi non sono stati rivisti da un medico o da un docente di anatomia: non affidarti al 100% a quello che leggi e verifica sempre su un manuale. L'atlante serve a studiare, non per diagnosi, cure o decisioni sulla salute.
 
 ## Che cosa contiene
 

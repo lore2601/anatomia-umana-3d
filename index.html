@@ -17,7 +17,7 @@
  <div class="cerca"><input id="q" type="search" placeholder="Cerca: femore, vago, nervus…" aria-label="Cerca una struttura" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="ris"><ul id="ris" role="listbox" hidden></ul></div>
  <div class="seg" role="group" aria-label="Livello dei testi"><button id="ls" aria-pressed="true" title="Testi brevi, per tutti">Semplice</button><button id="lu" aria-pressed="false" title="Latino, inserzioni, innervazione, clinica">Università</button></div>
 </header>
-<div id="ia" role="region" aria-label="Avviso sui testi" hidden><p><b>Testi scritti con l’intelligenza artificiale.</b> L’IA può sbagliare o inventare: non affidarti al 100% a quello che leggi qui e verifica su un manuale o con un medico.</p><div><button class="link" data-fonti>Leggi l’avviso completo</button><button id="iak">Ho capito</button></div></div>
+<div id="ia" role="region" aria-label="Avviso sui testi" hidden><p><b>Un esperimento sviluppato con Claude: anche i testi sono scritti dall’IA.</b> Può sbagliare o inventare: non affidarti al 100% a quello che leggi qui e verifica su un manuale o con un medico.</p><div><button class="link" data-fonti>Leggi l’avviso completo</button><button id="iak">Ho capito</button></div></div>
 <main><p id="avv" class="sr" aria-live="polite"></p>
  <aside id="strati" aria-label="Strati del corpo"><div class="testa"><h2>Strati</h2><button class="chiudi" data-chiudi aria-label="Chiudi">×</button></div>
   <label class="diss" for="ds">Dissezione <b id="dsv"></b><input id="ds" type="range" min="0" max="8" step="1" value="3"></label>
@@ -38,7 +38,7 @@
    <label for="es">Separa i pezzi</label><input id="es" type="range" min="0" max="100" value="0"></div>
   <div class="barrabassa"><button data-apri="strati">Strati</button><button data-apri="scheda">Scheda</button><button id="bq2">Quiz</button></div>
  </section>
- <aside id="scheda" aria-label="Scheda"><button class="chiudi" data-chiudi aria-label="Chiudi">×</button><div id="corpo"></div><p class="ia">Testo scritto con l’IA: può contenere errori. <button class="link" data-fonti>Avviso e fonti</button></p></aside>
+ <aside id="scheda" aria-label="Scheda"><button class="chiudi" data-chiudi aria-label="Chiudi">×</button><div id="corpo"></div><p class="ia">Esperimento sviluppato con Claude. Testo scritto dall’IA: può contenere errori. <button class="link" data-fonti>Avviso e fonti</button></p></aside>
 </main>
 <nav aria-label="Come funziona il corpo"><h2>Laboratorio</h2><div class="striscia" id="proc" tabindex="-1"></div><button id="bq">Quiz</button></nav>
 <dialog id="fonti"><div class="testa"><h2>Fonti, licenze e limiti</h2><button class="chiudi" onclick="this.closest('dialog').close()" aria-label="Chiudi">×</button></div><div id="ftxt"></div></dialog>
