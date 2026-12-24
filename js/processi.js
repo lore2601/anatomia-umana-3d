@@ -1,5 +1,5 @@
 // I processi: scena 3D animata + schema + passi spiegati
-import {S,linee,vivo,posa,SEX} from './dati.js';import {Particelle,percorsi,T} from './scena.js';import * as Z from './schemi.js';
+import {S,linee,vivo,posa,SEX} from './dati.js?v=715fdada';import {Particelle,percorsi,T} from './scena.js?v=715fdada';import * as Z from './schemi.js?v=715fdada';
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};const R=[.86,.07,.12],B=[.2,.34,.72];
 const c=(k,l)=>{const a=S.p.filter(p=>vivo(p)&&p.k===k&&(l===undefined||p.lato===l));if(!a.length)return[0,1,0];return[0,1,2].map(i=>a.reduce((t,p)=>t+p.c[i],0)/a.length)};const med=re=>{const a=S.p.filter(p=>vivo(p)&&re.test(p.k));return[0,1,2].map(i=>a.reduce((t,p)=>t+p.c[i],0)/a.length)};
 function linea(pts,vel){ // campiona per tempo
