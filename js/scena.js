@@ -13,7 +13,7 @@ vec3 ruota(vec3 v,vec3 k,float a){float c=cos(a),s=sin(a);return v*c+cross(k,v)*
 void main(){int id=int(sid+.5);ivec2 t=ivec2(id%${W},id/${W});vId=id;vA=texelFetch(tA,t,0);vB=texelFetch(tB,t,0);vec4 C=texelFetch(tC,t,0),D=texelFetch(tD,t,0),C2=texelFetch(tE,t,0);
  float a=vA.a;vMu=C2.x;bool via=uPass==5?abs(vMu)<.0001:a<.004||(uPass==0&&a<.996)||(uPass==1&&a>.996)||(uPass==2&&a<.996);
  if(via){gl_Position=vec4(2.,2.,2.,1.);return;}
- vec3 p=q0+position.xyz*qs,n=normalize(normal);vO=p;vF=D.xyz;vM=C.w;vFa=C2.y;int g=int(D.w+.5);int al=int(vB.b*255.+.5);
+ vec3 p=q0+position.xyz*qs,n=dot(normal,normal)>1e-6?normalize(normal):vec3(0.);vO=p;vF=D.xyz;vM=C.w;vFa=C2.y;int g=int(D.w+.5);int al=int(vB.b*255.+.5);
  // onda lungo l'albero (sangue, aria, cibo, impulso)
  vG=0.;if(al>0&&flu>0.){vec4 o=uOnda[al];vec2 tr=uTreno[al];float d=flu*tr.y;float x=tr.x>0.?(fract((d-o.x)/tr.x+.5)-.5)*tr.x:d-o.x;float e=exp(-x*x/(o.y*o.y));p+=n*o.z*e;vG=o.w*e;}
  // cuore: contrazione atriale e ventricolare
@@ -51,6 +51,7 @@ uniform float uViso;
 vec3 viso(vec3 c,vec3 p){vec2 q=vec2(abs(p.x-.003),p.y);float t=nm(p*vec3(2600.,700.,900.));
  float e=max(0.,1.-(q.x/.0255)*(q.x/.0255)),d=q.y-1.532;float su=.0062*sqrt(e)*(.82+.18*smoothstep(0.,.006,q.x)),giu=.0078*e;float lb=smoothstep(.0012,-.0004,d>0.?d-su:-d-giu)*step(.001,e);c=mix(c,vec3(.46,.13,.12)*(.85+.3*t),lb*.72);c*=1.-.6*lb*smoothstep(.0011,.0002,abs(d));
  float b=(q.x-.0125)/.034;if(b>0.&&b<1.){float y=1.6205+.0085*sin(b*2.3)-.0015*b,g=.0032*(1.-b*.75)*smoothstep(0.,.12,b);c=mix(c,vec3(.035,.018,.012),smoothstep(g+.0008,g-.0012,abs(q.y-y))*(.55+.45*t));}
+ if(uViso>.5){vec2 z=vec2((vO.x>0.?vO.x-.0376:-vO.x-.0353)+.0003,vO.y-1.5577);float u=z.x/.0142;if(abs(u)<1.12){float m=max(0.,1.-u*u),y=z.y+.0009*clamp(u,-1.,1.),su=y-.0056*pow(m,.75),gi=-y-.0044*pow(m,.85);c=mix(c,vec3(.03,.015,.012),smoothstep(.0014,.0004,abs(su-.0004))*step(-.0012,y)*.85);c=mix(c,vec3(.25,.1,.08),smoothstep(.0009,.0002,abs(gi-.0002))*.4);c=mix(c,c*vec3(.8,.62,.6),smoothstep(.008,.0,su)*step(0.,su)*.35);}return c;}
  float o=(q.x-.0145)/.030;if(o>0.&&o<1.){float y=1.5945-.0042*sin(o*3.1416);c=mix(c,vec3(.03,.015,.012),smoothstep(.0013,.0003,abs(q.y-y))*.9);c=mix(c,c*vec3(.86,.68,.66),smoothstep(.012,.0,abs(q.y-y-.006))*.45*sin(o*3.1416));}
  return c;}
 vec3 tess(vec3 c,vec3 p,int k,float w){float f=1.-smoothstep(.00025,.0012,w),g=1.-smoothstep(.0008,.004,w);
@@ -66,7 +67,7 @@ void main(){
  if(dot(vP,uTaglio.xyz)>uTaglio.w)discard;if(uMezzo>.5&&vM>.5&&vO.x<0.)discard;
  if(uPass==5){float t=dot(vP-uCen,uDir);o=vec4((gl_FrontFacing?-t:t)*vMu*uGiro,0.,0.,1.);return;}
  if(uPass==2){o=vec4(float(vId&255)/255.,float(vId>>8)/255.,0.,1.);return;}
- vec3 V=uOrto>.5?-uDir:normalize(cameraPosition-vP);vec3 N=normalize(vN);bool ret=dot(N,V)<0.;if(ret)N=-N;
+ vec3 V=uOrto>.5?-uDir:normalize(cameraPosition-vP);vec3 N=dot(vN,vN)>1e-6?normalize(vN):normalize(cross(dFdx(vP),dFdy(vP)));bool ret=dot(N,V)<0.;if(ret)N=-N;
  if(uPass==3){float l=dot(N,normalize(V+vec3(-.35,.75,.1)));o=vec4(float(vId&255)/255.,float(vId>>8)/255.,clamp(l*.5+.5,0.,1.),1.);return;}
  vec3 c=pow(vA.rgb,vec3(2.2));
  int K=int(vB.a*255./16.+.5);bool cut=!gl_FrontFacing&&uTaglio.w<50.;vec3 L=normalize(uLuce);vec3 r;
@@ -123,7 +124,7 @@ void main(){vec4 c=texture(tK,u);float z=texture(tZ,u).r;gl_FragDepth=z;if(c.a<.
  o=vec4(k*c.a,c.a);}`;
 const RF=`precision highp float;precision highp sampler2D;in vec2 u;uniform sampler2D tR;uniform vec2 px;uniform float esp;out vec4 o;
 void main(){float a=0.,w=0.;for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){float g=x==0&&y==0?4.:(x==0||y==0?2.:1.);a+=texture(tR,u+vec2(x,y)*px).r*g;w+=g;}a=max(a/w,0.);float v=1.-exp(-a*esp);v=pow(v,1.25);float n=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5;v+=n*.025;vec2 q=u-.5;v*=1.-dot(q,q)*.25;o=vec4(mix(vec3(.012,.018,.03),vec3(.93,.97,1.),clamp(v,0.,1.)),1.);}`;
-const DEN=p=>{if(p.sesso===2&&p.liv!=='cute'&&p.liv!=='ossa')return 0;if(p.k==='Skin')return 5.2;if(/^Sinus of/.test(p.k))return 0;if(p.liv==='ossa')return/canine|molar|incisor/.test(p.k)?46:/cartilage/i.test(p.k)?1.5:/rib$|Scapula|stern|Manub/.test(p.k)?15:/Femur|Tibia|Humerus|Vertebra|Sacrum|Hip/.test(p.k)?14:/frontal|pariet|occipital|temporal bone/i.test(p.k)?13:19;if(/lobe of (left|right) lung/.test(p.k))return-3.7;if(p.liv==='cuore'&&/ventricle|atrium/.test(p.k))return 13;if(p.k==='Trachea')return-3;if(p.k==='Stomach')return-1;if(p.liv==='muscoli')return .7;if(/liver/i.test(p.k))return .8;return 0};
+const DEN=p=>{if(p.sesso===2&&/^genitale|urinario/.test(p.liv))return 0;if(p.k==='Skin')return 5.2;if(/^Sinus of/.test(p.k))return 0;if(p.liv==='ossa')return/canine|molar|incisor/.test(p.k)?46:/cartilage/i.test(p.k)?1.5:/rib$|Scapula|stern|Manub/.test(p.k)?15:/Femur|Tibia|Humerus|Vertebra|Sacrum|Hip/.test(p.k)?14:/frontal|pariet|occipital|temporal bone/i.test(p.k)?13:19;if(/lobe of (left|right) lung/.test(p.k))return-3.7;if(p.liv==='cuore'&&/ventricle|atrium/.test(p.k))return 13;if(p.k==='Trachea')return-3;if(p.k==='Stomach')return-1;if(p.liv==='muscoli')return .7;if(/liver/i.test(p.k))return .8;return 0};
 const CLA=p=>{const k=p.k;switch(p.liv){case'ossa':return/cartilage/i.test(k)?2:0;case'muscoli':return/aponeurosis|Linea alba|ligament|tract|endon|retinaculum|Trochlea|tarsus|arch/i.test(k)?2:1;case'articolazioni':case'fasce':case'sierose':return 2;case'cuore':return/leaflet/.test(k)?2:3;case'arterie':case'vene':return 4;case'encefalo':case'cervello':return/entricle|Aqueduct|canal/.test(k)?4:5;case'nervi':return 2;case'sensi':return/Cornea|chamber|Vitreous|segment|Lens|Iris|Sclera/.test(k)?7:3;case'respiratorio':return/lobe/.test(k)?9:3;case'cute':return/Hair|Eyebrow/.test(k)?10:6;default:return 3}};
 export class Scena{
  constructor(cv){this.cv=cv;const r=this.r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'});r.setClearColor(0,0);r.outputColorSpace=T.LinearSRGBColorSpace;r.autoClear=false;
