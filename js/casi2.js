@@ -1,6 +1,6 @@
 // Altri casi «E se…?»: embolia polmonare, polmonite, calcoli renali, reflusso. Stesso motore di casi.js.
-import {S,linee,vivo,posa} from './dati.js?v=f2510e2d';import {Particelle,percorsi} from './scena.js?v=f2510e2d';import {ventr,atri} from './schemi.js?v=f2510e2d';
-import {caso,Corrente,tra,scrivi,barra,riempi,$,cl,ss,n1} from './caso.js?v=f2510e2d';
+import {S,linee,vivo,posa} from './dati.js?v=be969559';import {Particelle,percorsi} from './scena.js?v=be969559';import {ventr,atri} from './schemi.js?v=be969559';
+import {caso,Corrente,tra,scrivi,barra,riempi,$,cl,ss,n1} from './caso.js?v=be969559';
 const trova=(k,l)=>S.p.find(p=>vivo(p)&&p.k===k&&(l===undefined||p.lato===l)),tutti=re=>S.p.filter(p=>vivo(p)&&re.test(p.k)),media=a=>[0,1,2].map(i=>a.reduce((t,p)=>t+p.c[i],0)/a.length);
 const attr=(id,o)=>{for(const k in o)$('#'+id).setAttribute(k,o[k])},LOBO=/lobe of (left|right) lung/;
 const SEMPLICE='<p>È un modello semplificato, costruito per capire: i numeri sono indicativi e non descrivono una persona reale.</p>';

@@ -1,6 +1,6 @@
 // «E se…?»: che cosa succede quando una parte si guasta. Ogni caso ha un modello semplice e dichiarato.
-import {S,linee,vivo} from './dati.js?v=f2510e2d';import {Particelle} from './scena.js?v=f2510e2d';import {ventr,atri,ecg} from './schemi.js?v=f2510e2d';
-import {caso,scrivi,$,cl,ss,n1} from './caso.js?v=f2510e2d';
+import {S,linee,vivo} from './dati.js?v=be969559';import {Particelle} from './scena.js?v=be969559';import {ventr,atri,ecg} from './schemi.js?v=be969559';
+import {caso,scrivi,$,cl,ss,n1} from './caso.js?v=be969559';
 // ---- modello: s restringimento in % del diametro, k sforzo 0-1
 // quante volte può aumentare il sangue rispetto al riposo: quasi intero fino al 50-60%, poi scende in fretta; a riposo basta fino a oltre l’80%
 const RIS=[[0,5.4],[30,5.4],[50,4.8],[60,4.3],[70,3.7],[80,2],[85,1.2],[90,.8],[95,.45],[100,0]];

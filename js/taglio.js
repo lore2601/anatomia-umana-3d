@@ -1,5 +1,5 @@
 // Motore delle sezioni: interseca le superfici reali con un piano e assegna a ogni tessuto la sua densità (unità Hounsfield)
-import {S} from './dati.js?v=f2510e2d';
+import {S} from './dati.js?v=be969559';
 export let N=512;let NL=256;export const risoluzione=n=>{N=n;NL=n<512?128:256};const NX=512;
 // t: tipo di tessuto; h: densità senza contrasto; c: con contrasto; z: ordine di disegno
 function tessuto(p){const k=p.k,l=p.liv,T=(t,h,c,z)=>({t,h,c:c??h,z});

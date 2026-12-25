@@ -1,6 +1,6 @@
 // Motore comune dei casi «E se…?»: cursori, stati pronti, titolo, segni in ordine, numeri, pausa e avvisi.
 // Un caso è un oggetto con i suoi dati e le sue animazioni; qui sta tutto quello che si ripete.
-import {S} from './dati.js?v=f2510e2d';import {Particelle} from './scena.js?v=f2510e2d';
+import {S} from './dati.js?v=be969559';import {Particelle} from './scena.js?v=be969559';
 export const $=s=>document.querySelector(s),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},n1=x=>x.toFixed(1).replace('.',','),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 export const tra=(P,x)=>{if(x<=P[0][0])return P[0][1];for(let i=1;i<P.length;i++)if(x<=P[i][0]){const[a,b]=P[i-1],[c,d]=P[i];return b+(d-b)*(x-a)/(c-a)}return P.at(-1)[1]};
 export const scrivi=(s,v)=>{const n=$(s);if(n&&n.textContent!==String(v))n.textContent=v};

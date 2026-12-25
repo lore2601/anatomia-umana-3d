@@ -1,5 +1,5 @@
 // Motore: geometria unita per gruppo, stato di ogni struttura in texture, selezione su GPU, resa 3D e tavola 2D
-import * as T from 'three';import {OrbitControls} from 'three/addons/controls/OrbitControls.js';import {S,vesti,vivo,posa,SEX} from './dati.js?v=f2510e2d';import {colore} from './colori.js?v=f2510e2d';
+import * as T from 'three';import {OrbitControls} from 'three/addons/controls/OrbitControls.js';import {S,vesti,vivo,posa,SEX} from './dati.js?v=be969559';import {colore} from './colori.js?v=be969559';
 const W=64;
 const VERT=`
 precision highp float;precision highp int;precision highp sampler2D;
