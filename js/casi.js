@@ -1,6 +1,6 @@
 // I casi «E se…?» più diffusi. Ogni modello è semplice e dichiarato nella pagina; le soglie vengono dalle fonti in testi.js.
-import {S,linee,vivo,posa} from './dati.js?v=be96e8a1';import {Particelle,percorsi} from './scena.js?v=be96e8a1';import {ventr,atri,ecg} from './schemi.js?v=be96e8a1';
-import {caso,Corrente,tra,scrivi,barra,riempi,$,cl,ss,n1} from './caso.js?v=be96e8a1';
+import {S,linee,vivo,posa} from './dati.js?v=f2510e2d';import {Particelle,percorsi} from './scena.js?v=f2510e2d';import {ventr,atri,ecg} from './schemi.js?v=f2510e2d';
+import {caso,Corrente,tra,scrivi,barra,riempi,$,cl,ss,n1} from './caso.js?v=f2510e2d';
 const trova=(k,l)=>S.p.find(p=>vivo(p)&&p.k===k&&(l===undefined||p.lato===l)),tutti=re=>S.p.filter(p=>vivo(p)&&re.test(p.k)),media=a=>[0,1,2].map(i=>a.reduce((t,p)=>t+p.c[i],0)/a.length);
 const attr=(id,o)=>{for(const k in o)$('#'+id).setAttribute(k,o[k])};
 const AVVISO112='chiama subito il 112.',SEMPLICE='<p>È un modello semplificato, costruito per capire: i numeri sono indicativi e non descrivono una persona reale.</p>';
