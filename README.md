@@ -17,7 +17,8 @@ Il corpo umano, uomo e donna, da ruotare, ingrandire e cliccare nel browser. Gra
 - Due livelli di lettura: semplice e approfondito
 - Vista 3D e tavola 2D, dissezione a strati, tagli e ricerca
 - Animazioni su cuore, respiro, digestione, reni, udito, vista e altri processi
-- Laboratori: cervello, TAC, radiografia, lesioni nervose, ago virtuale
+- «E se…?»: 12 situazioni da cambiare con i cursori, tra cui coronaria che si restringe, ictus, asma, diabete, polmonite, calcoli renali. Sono modelli semplificati, con fonti e stime dichiarate in pagina
+- Laboratori: cervello, TAC, radiografia, ago virtuale
 - Quiz
 
 ## Avvio in locale

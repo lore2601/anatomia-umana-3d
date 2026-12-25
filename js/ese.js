@@ -1,0 +1,67 @@
+// «E se…?»: che cosa succede quando una parte si guasta. Ogni caso ha un modello semplice e dichiarato.
+import {S,linee,vivo} from './dati.js?v=be96e8a1';import {Particelle} from './scena.js?v=be96e8a1';import {ventr,atri,ecg} from './schemi.js?v=be96e8a1';
+import {caso,scrivi,$,cl,ss,n1} from './caso.js?v=be96e8a1';
+// ---- modello: s restringimento in % del diametro, k sforzo 0-1
+// quante volte può aumentare il sangue rispetto al riposo: quasi intero fino al 50-60%, poi scende in fretta; a riposo basta fino a oltre l’80%
+const RIS=[[0,5.4],[30,5.4],[50,4.8],[60,4.3],[70,3.7],[80,2],[85,1.2],[90,.8],[95,.45],[100,0]];
+export const riserva=s=>{for(let i=1;i<RIS.length;i++)if(s<=RIS[i][0]){const[a,b]=RIS[i-1],[c,d]=RIS[i];return b+(d-b)*(s-a)/(c-a)}return 0};
+export function coronaria(s,k){const ke=k*(1-.9*ss(88,100,s)),r=riserva(s),serve=1+4*ke,arriva=Math.min(serve,r),q=arriva/serve,i=cl((1-q-.05)/.65);
+ const fc=70+100*ke+20*i*(1-ke),gs=(72+38*ke)*(1-.4*i);return{ke,serve,arriva,q,i,fc,gs,gc:fc*gs/1000,fe:60+8*ke-30*i,ps:120+60*ke-30*i,pd:80-15*i,st:s>=98?.34:-.2*ss(.1,.6,i),chiusa:s>=98}}
+export function quadro(s,k){const m=coronaria(s,k);
+ if(m.chiusa)return['infarto','L’arteria è chiusa: è un infarto','Il sangue non arriva più, nemmeno a riposo. Se l’arteria resta chiusa, dopo circa 20 minuti il muscolo comincia a morire, e quello perso non ricresce.'];
+ if(k<.12&&m.i>.02)return['riposo','Il sangue non basta nemmeno a riposo','Il restringimento è così forte che i disturbi possono comparire anche stando fermi. È una situazione urgente.'];
+ if(m.i>.6)return['grave','Il cuore non regge lo sforzo','A una parte del muscolo arriva molto meno sangue di quello che serve: si contrae male e la persona di solito deve fermarsi.'];
+ if(m.i>.3)return['angina','Il sangue non basta per questo sforzo','Il muscolo chiede più ossigeno di quanto ne arriva. Può comparire un peso al petto, chiamato angina, che di solito passa riposando.'];
+ if(m.i>.02)return['soglia','Il sangue comincia a non bastare','Con questo sforzo al muscolo ne arriva un po’ meno del necessario. Spesso la persona non sente ancora niente.'];
+ if(s<20)return['sano','Il sangue arriva dove serve',k>.12?'Sotto sforzo il cuore lavora di più e l’arteria gli porta fino a cinque volte più sangue.':'A riposo il muscolo del cuore riceve tutto il sangue che gli serve.'];
+ return['silenzio','L’arteria è più stretta, ma non si sente niente',k<.12&&riserva(s)<4.5?'A riposo i vasi più piccoli si allargano e compensano. Prova ad aumentare lo sforzo.':'Il sangue che passa basta ancora. Per questo una coronaria può restringersi per anni senza dare segni.']}
+const PASSI=[['Arriva meno sangue del necessario',.02],['Quella parte di muscolo si rilascia e si contrae male',.1],['Cambia l’elettrocardiogramma',.22],['Può comparire il dolore al petto',.3]];
+export const segni=m=>PASSI.map(p=>m.i>p[1]);
+const sforzo=k=>k<.12?'a riposo':k<.4?'camminata':k<.75?'scale':'corsa';
+const PRONTI=[['Sana',0,0],['A metà, di corsa',50,100],['Molto stretta, a riposo',80,0],['Molto stretta, di corsa',80,100],['Chiusa',100,0]];
+const CORO=/^(Anterior interventricular artery|Septal branches of anterior interventricular artery|Left coronary artery|Right coronary artery|Right inferolateral branch of right coronary artery)$/;
+export const ESE=caso({id:'e-se',t:'Un’arteria del cuore si restringe',titolo:'E se un’arteria del cuore si restringe?',file:['circolo','organi'],vai:'Avvia il battito',vicino:['Guarda da vicino il punto ristretto','Torna a tutto il cuore'],pronti:PRONTI,passi:PASSI,
+ cursori:[{o:'sten',c:'s',b:'esb',nome:'Quanto è ristretta',et:s=>s>=98?'chiusa':s+'%',voce:s=>s+' per cento'},{o:'sforzo',c:'k',k:.01,b:'ekb',nome:'Che cosa sta facendo la persona',et:(k,m)=>sforzo(k)+(k-m.ke>.12?', ma deve fermarsi':''),voce:k=>sforzo(k)}],
+ modello(){return coronaria(this.s,this.k)},quadro(){return quadro(this.s,this.k)},segni,allarme:q=>['infarto','riposo','grave'].includes(q),avviso:'Nella realtà un dolore o un peso al petto che non passa è un’emergenza: chiama subito il 112.',
+ vis(p){if(!vivo(p))return 0;if(p.liv==='cuore')return/papillary/.test(p.k)?0:p.k==='Left atrium'?.3:1;if(CORO.test(p.k))return 1;return/^(Ascending aorta|Pulmonary trunk|Superior vena cava)$/.test(p.k)?.3:0},
+ async entra(x){this.inizia(x);this.f=0;this.dam=0;this.sten=0;this.ut=0;const u=x.sc.u;
+  const L=(await linee()).art,P=n=>[L[n][0]/1e4,L[n][1]/1e4,L[n][2]/1e4];const id=k=>S.p.find(p=>p.k===k&&vivo(p)).id,IVA=id('Anterior interventricular artery'),SET=id('Septal branches of anterior interventricular artery');
+  // rami a valle: nodi dell'albero che discendono dal punto ristretto
+  const su=n=>{const a=[];for(;n>=0;n=L[n][4])a.push(n);return a.reverse()};const iva=L.map((n,i)=>i).filter(i=>L[i][5]===IVA||L[i][5]===SET),figli=new Set(iva.map(i=>L[i][4])),foglie=iva.filter(i=>!figli.has(i));
+  const lungo=foglie.map(su).sort((a,b)=>b.length-a.length)[0].filter(i=>L[i][5]===IVA);const at=S.p.find(p=>p.k==='Left atrium'&&vivo(p)),j=lungo.findIndex(i=>P(i)[2]>at.bb[5]+.002),z=lungo[j<0?lungo.length>>1:j+1],prima=P(lungo[lungo.indexOf(z)-1]);
+  this.z=P(z);const valle=iva.filter(i=>i!==z&&su(i).includes(z));
+  // punti sparsi a valle, il più lontani possibile tra loro: disegnano la zona servita
+  const sc=[valle.map(P).sort((a,b)=>Math.hypot(...a.map((v,k)=>v-this.z[k]))-Math.hypot(...b.map((v,k)=>v-this.z[k])))[0]];while(sc.length<14){let b=null,m=-1;for(const i of valle){const p=P(i),e=Math.min(...sc.map(q=>Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])));if(e>m){m=e;b=p}}sc.push(b)}
+  sc.forEach((p,i)=>u.uDan.value[i].set(...p));u.uDanId.value.set(id('Left ventricle'),IVA,SET);this.fit=x.sc.fitta(IVA,this.z,.009,.0006);
+  // centro e direzione veri del vaso in quel punto, presi dalla sua superficie
+  {let C=this.z,D=C.map((v,i)=>v-prima[i]);for(let g=0;g<4;g++){const l=Math.hypot(...D);D=D.map(v=>v/l);const fetta=t0=>{const s=[0,0,0];let n=0;for(const p of this.fit.punti){const r=p.map((v,i)=>v-C[i]),t=r[0]*D[0]+r[1]*D[1]+r[2]*D[2];if(Math.abs(t-t0)<.0007&&Math.hypot(...r.map((v,i)=>v-D[i]*t))<.0022){s[0]+=p[0];s[1]+=p[1];s[2]+=p[2];n++}}return n?s.map(v=>v/n):C.map((v,i)=>v+D[i]*t0)};const a=fetta(-.002),b=fetta(.002);C=fetta(0);D=b.map((v,i)=>v-a[i])}const l=Math.hypot(...D);this.z=C;u.uSten.value.set(...C,0);u.uStenA.value.set(...D.map(v=>v/l))}
+  // sangue nell'arteria: percorsi dall'aorta alle punte dei rami
+  const via=foglie.filter(f=>L[f][5]===IVA).map(f=>{const n=su(f);let l=0;const q=[];n.forEach((i,j)=>{const p=P(i);if(j){const a=q[j-1];l+=Math.hypot(p[0]-a[0],p[1]-a[1],p[2]-a[2])}q.push([...p,L[i][3]/1e4,l])});const dopo=n.indexOf(z);return{q:q.filter((_,j)=>L[n[j]][5]!==undefined&&j>=Math.max(0,n.findIndex(i=>/Left coronary/.test(S.p[L[i][5]]?.k)))),lz:dopo<0?1e9:q[dopo][4]}}).filter(v=>v.q.length>3);
+  this.P=new Particelle(x.sc,520,.0011);this.g=Array.from({length:520},(_,i)=>{const v=via[i%via.length];return{v,l:v.q[0][4]+Math.random()*(v.q.at(-1)[4]-v.q[0][4]),o:[0,0,0].map(()=>Math.random()-.5),c:Math.random()}});
+  x.sc.inquadra(this.cen(),.066,[.62,.12,1]);x.sc.tick=dt=>this.tick(dt)},
+ cen(){const p=S.p.find(p=>p.k==='Left ventricle'&&vivo(p)).c;return[p[0]-.004,p[1]+.008,p[2]]},
+ pulisci(){const u=this.x.sc.u;this.P?.via();this.P=null;u.uDanK.value=0;u.uSten.value.w=0;u.uDanId.value.set(-1,-1,-1);this.fit?.via();this.fit=null},
+ guarda(){this.vic?this.x.sc.inquadra(this.z,.014,[.5,.1,1]):this.x.sc.inquadra(this.cen(),.066,[.62,.12,1])},
+ // battito nello stesso modo del programma grafico, per tenere il sangue dentro l'arteria
+ batte(p,V,A,m){const u=this.x.sc.u,cV=u.cV.value,cA=u.cA.value,cP=u.cAp.value,a=[cP.x-cV.x,cP.y-cV.y,cP.z-cV.z],la=Math.hypot(...a),ax=a.map(v=>v/la),b=[cA.x-cP.x,cA.y-cP.y,cA.z-cP.z],lb=Math.hypot(...b);const w=ss(-.012,.02,((cA.x-p[0])*b[0]+(cA.y-p[1])*b[1]+(cA.z-p[2])*b[2])/lb);const c=V*(1-m),r=[p[0]-cV.x,p[1]-cV.y,p[2]-cV.z],l=r[0]*ax[0]+r[1]*ax[1]+r[2]*ax[2];return[0,1,2].map(i=>{const C=[cV.x,cV.y,cV.z][i],D=[cA.x,cA.y,cA.z][i],q=C+(r[i]-ax[i]*l)*(1-.17*c)+ax[i]*(l+(l<0?.003:-.004)*c),q2=D+(p[i]-D)*(1-.13*A)+ax[i]*.0025*c;return q2+(q-q2)*w})},
+ danno(p){let d=1;for(const q of this.x.sc.u.uDan.value)d=Math.min(d,Math.hypot(p[0]-q.x,p[1]-q.y,p[2]-q.z));return 1-ss(.009,.024,d)},
+ tick(dt){const m=coronaria(this.s,this.k),u=this.x.sc.u,v=Math.min(1,dt*3);const p0=this.dam+this.sten;this.dam+=(m.i-this.dam)*(this.fermo?1:v);this.sten+=(this.s/100-this.sten)*(this.fermo?1:v);u.uDanK.value=this.dam;u.uSten.value.w=this.sten;
+  if(!this.fermo){this.f=(this.f+dt*m.fc/60*.8)%1}const V=this.fermo?0:ventr(this.f),A=this.fermo?0:atri(this.f);u.uCuore.value.set(V,A,0,1);
+  const cam=this.x.sc.cam.position,cV=u.cV.value,vd=[cam.x-cV.x,cam.y-cV.y,cam.z-cV.z];
+  // a riposo il flusso è 1; a valle del punto stretto dipende da quanto passa
+  const mv=this.fermo?0:dt*.02;this.g.forEach((g,i)=>{const q=g.v.q,dopo=g.l>g.v.lz,fl=g.v.lz<1e8?m.arriva:m.serve;g.l+=mv*(dopo?.15+.85*Math.sqrt(fl):.25+.75*Math.sqrt(fl))*(m.chiusa&&g.v.lz<1e8?0:1);if(g.l>q.at(-1)[4])g.l=q[0][4];let a=0;while(a<q.length-2&&q[a+1][4]<g.l)a++;const A0=q[a],B=q[a+1],t=cl((g.l-A0[4])/(B[4]-A0[4]||1)),st=this.sten*Math.exp(-(((g.l-g.v.lz)/.003)**2)),r=(A0[3]+(B[3]-A0[3])*t)*.9*(1-.8*st),p=[0,1,2].map(k=>A0[k]+(B[k]-A0[k])*t+g.o[k]*r),b=this.batte(p,V,A,this.dam*(g.mz??=this.danno(A0)));this.P.pos.set(b,i*3);
+   const vede=(b[0]-cV.x)*vd[0]+(b[1]-cV.y)*vd[1]+(b[2]-cV.z)*vd[2]>-.0004;const c=dopo&&g.c>Math.min(1,m.arriva/Math.max(1,m.serve))?0:1;this.P.siz[i]=vede&&c&&g.c>st*.75?.0009*(1-.6*st):0;this.P.col.set([1,.34,.3],i*3)});this.P.disegna();this.agg();
+  return!this.fermo||Math.abs(p0-this.dam-this.sten)>1e-4||this.P&&this.muto!==this.s+'/'+this.k&&(this.muto=this.s+'/'+this.k,true)},
+ quando(m){const T=scrivi;
+   const r=44*(1-this.s/100);$('#elume').setAttribute('r',r.toFixed(1));$('#elume').setAttribute('cx',(60+(44-r)*.45).toFixed(1));T('#earea',this.s>=98?'Non passa più sangue':`Passaggio aperto: ${Math.round((1-this.s/100)**2*100)}% dell’area`);
+   $('#eserve').style.width=m.serve/5*100+'%';$('#earriva').style.width=m.arriva/5*100+'%';T('#eservt',n1(m.serve)+' volte');T('#earrt',n1(m.arriva)+' volte');},
+ onda(m,ch){const T=scrivi;
+  // elettrocardiogramma: tre secondi e mezzo di tracciato, aggiornati circa 15 volte al secondo
+  this.ut++;if(this.ut%4&&!this.fermo&&this.ue===ch)return;this.ue=ch;let d='';for(let i=0;i<=230;i++){const t=(i/230-1)*3.4*m.fc/60*.8+this.f+20,f=t%1;const y=ecg(f)+m.st*ss(.19,.23,f)*(1-ss(.36,.5,f));d+=(i?'L':'M')+(10+i*1.348).toFixed(1)+' '+(52-y*34).toFixed(1)}$('#ecgp').setAttribute('d',d);T('#ecgt',m.chiusa?'Il tratto dopo il picco è sollevato':m.i>.22?'Il tratto dopo il picco è abbassato':'Tracciato normale')},
+ corpo:()=>`<div class="schema ese1"><svg viewBox="0 0 120 120" role="img" aria-label="Sezione dell’arteria: la placca riduce il passaggio"><circle cx="60" cy="60" r="55" class="epar"/><circle cx="60" cy="60" r="46" class="eplac"/><circle id="elume" cx="60" cy="60" r="44" class="elum"/></svg><div><b>L’arteria vista in sezione</b><p><i class="k1"></i>parete <i class="k2"></i>placca <i class="k3"></i>sangue</p><p id="earea"></p></div></div>
+  <h3>Sangue al muscolo del cuore</h3><p class="dove">Rispetto a quello che serve a riposo</p><div class="rg"><span>Quello che serve</span><b id="eservt"></b><i><em id="eserve" class="neu"></em></i></div><div class="rg"><span>Quello che arriva</span><b id="earrt"></b><i><em id="earriva"></em></i></div>
+  <h3>Elettrocardiogramma</h3><div class="schema"><svg viewBox="0 0 330 84" role="img" aria-labelledby="ecgt"><path id="ecgp" class="trac"/></svg></div><p class="dove" id="ecgt"></p>`,
+ numeri:[[m=>Math.round(m.fc),'','battiti al minuto'],[m=>Math.round(m.ps/5)*5+'/'+Math.round(m.pd/5)*5,' mmHg','pressione del sangue'],[m=>n1(m.gc),' L/min','sangue pompato in tutto il corpo'],[m=>Math.round(m.fe),'%','quota di sangue che il ventricolo spinge fuori a ogni battito']],
+ notaPassi:'È l’ordine tipico, ma non vale per tutti: alcune persone non sentono dolore, altre hanno solo fiato corto o nausea.',
+ approf:'<p>La stenosi è sull’arteria interventricolare anteriore (IVA o LAD), subito dopo il primo ramo visibile. Il territorio comprende la parete anteriore del ventricolo sinistro e gran parte del setto.</p><p>A riposo l’autoregolazione dilata le arteriole e mantiene il flusso fino a stenosi di circa l’80% del diametro. Il flusso massimo cala invece già intorno al 50-60%: la riserva coronarica si riduce prima che compaiano sintomi. L’angina da sforzo di solito compare con riduzioni oltre il 70%.</p><p>Nell’ischemia da sforzo, subendocardica, il tratto ST si abbassa; nell’occlusione completa, transmurale, si solleva. La necrosi avanza dal subendocardio verso il subepicardio in alcune ore.</p>',
+ calcolo:'<p>È un modello semplificato, costruito per capire: i numeri sono indicativi e non descrivono una persona reale. Parte da quante volte il flusso può aumentare con ogni grado di restringimento, e lo confronta con quello che il muscolo richiede. Battiti, pressione e sangue pompato seguono da lì, con regole scelte per dare valori plausibili.</p><p>Non tiene conto di circoli collaterali, farmaci, altre malattie, durata della chiusura e lunghezza della placca. Se riapri l’arteria il cuore qui torna subito normale: dal vivo non è detto. La zona scura è stimata dalla distanza dai rami dell’arteria.</p>'});

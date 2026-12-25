@@ -1,5 +1,5 @@
 // Laboratorio TAC: tre piani collegati al modello 3D
-import {S,posa} from './dati.js?v=7cfec867';import {T} from './scena.js?v=7cfec867';import {risoluzione,ASSI,sezione,densita,pellicola,tes} from './taglio.js?v=7cfec867';
+import {S,posa} from './dati.js?v=be96e8a1';import {T} from './scena.js?v=be96e8a1';import {risoluzione,ASSI,sezione,densita,pellicola,tes} from './taglio.js?v=be96e8a1';
 const N=512;const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));const $=s=>document.querySelector(s);
 const FIN={molli:['Tessuti molli',40,400,'Muscoli, organi, grasso'],polmone:['Polmone',-600,1500,'Aria, bronchi, vasi polmonari'],osso:['Osso',500,2000,'Corticale e spongiosa'],cervello:['Cervello',36,80,'Grigia, bianca e liquor']};
 const REG={testa:['Testa',[.02,1.60,.0],.26,'cervello',.26],collo:['Collo',[.02,1.45,.0],.24,'molli',.26],torace:['Torace',[.02,1.25,.0],.46,'molli',.46],addome:['Addome',[.03,1.075,.0],.44,'molli',.44],bacino:['Bacino',[.03,.90,.0],.44,'molli',.44],ginocchio:['Ginocchia',[.095,.47,.0],.34,'osso',.34],corpo:['Corpo intero',[.02,1.1,.0],.62,'molli',1.78]};
